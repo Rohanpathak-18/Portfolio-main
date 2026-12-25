@@ -27,7 +27,6 @@ export default function HomePage() {
   return (
     <main>
       <header className="site-header">
-        <ThemePull />
         <a className="wordmark" href="#top" aria-label="Rohan Pathak, home">
           RP
         </a>
@@ -40,6 +39,7 @@ export default function HomePage() {
         <a className="availability" href="mailto:rohanpathak9813@gmail.com">
           Available for opportunities
         </a>
+        <ThemePull />
         <a
           className="mobile-mail"
           href="mailto:rohanpathak9813@gmail.com"

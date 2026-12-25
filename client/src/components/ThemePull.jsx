@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 
 const STORAGE_KEY = 'rohan-portfolio-theme';
 
@@ -10,66 +11,32 @@ export default function ThemePull() {
       return 'dark';
     }
   });
-  const [pull, setPull] = useState(0);
-  const startY = useRef(null);
-  const dragged = useRef(false);
-  const themeRef = useRef(theme);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    themeRef.current = theme;
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {
-      // The switch still works when browser storage is unavailable.
+      // The switch remains usable when browser storage is unavailable.
     }
   }, [theme]);
 
-  const toggle = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  const isLight = theme === 'light';
 
   return (
     <button
-      className={`theme-pull theme-pull-${theme}`}
+      className={`theme-switch${isLight ? ' is-light' : ''}`}
       type="button"
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-      aria-pressed={theme === 'light'}
-      onPointerDown={(event) => {
-        startY.current = event.clientY;
-        dragged.current = false;
-        event.currentTarget.setPointerCapture(event.pointerId);
-      }}
-      onPointerMove={(event) => {
-        if (startY.current === null) return;
-        const distance = Math.max(0, Math.min(76, event.clientY - startY.current));
-        if (distance > 8) dragged.current = true;
-        setPull(distance);
-      }}
-      onPointerUp={() => {
-        if (startY.current !== null && pull > 24) toggle();
-        startY.current = null;
-        setPull(0);
-      }}
-      onPointerCancel={() => {
-        startY.current = null;
-        setPull(0);
-      }}
-      onClick={(event) => {
-        if (dragged.current) {
-          dragged.current = false;
-          event.preventDefault();
-          return;
-        }
-        toggle();
-      }}
-      style={{ '--pull-distance': `${pull}px` }}
+      aria-label={`Switch to ${isLight ? 'dark' : 'light'} theme`}
+      aria-pressed={isLight}
+      onClick={() => setTheme(isLight ? 'dark' : 'light')}
     >
-      <span className="theme-pull-cord" aria-hidden="true" />
-      <span className="theme-pull-handle" aria-hidden="true">
-        <span />
+      <span className="theme-switch-track" aria-hidden="true">
+        <span className="theme-switch-thumb" />
+        <Sun className="theme-switch-sun" size={13} strokeWidth={1.8} />
+        <Moon className="theme-switch-moon" size={12} strokeWidth={1.8} />
       </span>
-      <span className="theme-pull-label" aria-hidden="true">
-        {theme === 'dark' ? 'PULL FOR DAYLIGHT' : 'PULL FOR NIGHT'}
-      </span>
+      <span className="theme-switch-label">{isLight ? 'DAY' : 'NIGHT'}</span>
     </button>
   );
 }
