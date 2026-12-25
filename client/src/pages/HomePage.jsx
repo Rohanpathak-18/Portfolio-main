@@ -12,6 +12,7 @@ import ContactForm from '../components/ContactForm';
 import BrandMark from '../components/BrandMark';
 import HeroRopes from '../components/HeroRopes';
 import GitHubActivity from '../components/GitHubActivity';
+import ThemePull from '../components/ThemePull';
 
 const process = [
   ['01', 'Understand', 'Start with the people, needs, and details behind the idea.'],
@@ -26,6 +27,7 @@ export default function HomePage() {
   return (
     <main>
       <header className="site-header">
+        <ThemePull />
         <a className="wordmark" href="#top" aria-label="Rohan Pathak, home">
           RP
         </a>
