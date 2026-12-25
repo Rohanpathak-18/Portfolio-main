@@ -1,4 +1,5 @@
-import { Code2, Download, Github, Linkedin, MapPin, Mail } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, BriefcaseBusiness, Code2, Download, Github, Linkedin, MapPin, Mail } from 'lucide-react';
 import {
   achievements,
   experience,
@@ -13,6 +14,7 @@ import BrandMark from '../components/BrandMark';
 import HeroRopes from '../components/HeroRopes';
 import GitHubActivity from '../components/GitHubActivity';
 import ThemePull from '../components/ThemePull';
+import RecruiterView from '../components/RecruiterView';
 
 const process = [
   ['01', 'Understand', 'Start with the people, needs, and details behind the idea.'],
@@ -23,32 +25,54 @@ const process = [
 
 export default function HomePage() {
   const projects = starterProjects;
+  const [recruiterMode, setRecruiterMode] = useState(false);
+
+  const toggleRecruiterMode = () => {
+    setRecruiterMode((current) => !current);
+    window.scrollTo(0, 0);
+  };
 
   return (
     <main>
-      <header className="site-header">
+      <header className={`site-header${recruiterMode ? ' recruiter-header' : ''}`}>
         <a className="wordmark" href="#top" aria-label="Rohan Pathak, home">
           RP
         </a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#activity">Activity</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a className="availability" href="mailto:rohanpathak9813@gmail.com">
-          Available for opportunities
-        </a>
-        <ThemePull />
-        <a
-          className="mobile-mail"
-          href="mailto:rohanpathak9813@gmail.com"
-          aria-label="Email Rohan"
+        {!recruiterMode && (
+          <>
+            <nav aria-label="Main navigation">
+              <a href="#work">Work</a>
+              <a href="#activity">Activity</a>
+              <a href="#about">About</a>
+              <a href="#contact">Contact</a>
+            </nav>
+            <a className="availability" href={`mailto:${profile.email}`}>
+              Available for opportunities
+            </a>
+          </>
+        )}
+        <button
+          className="recruiter-mode-toggle"
+          type="button"
+          aria-pressed={recruiterMode}
+          aria-label={recruiterMode ? 'Return to full portfolio' : 'Switch to recruiter mode'}
+          onClick={toggleRecruiterMode}
         >
-          <Mail size={17} />
-        </a>
+          {recruiterMode ? <ArrowLeft size={14} /> : <BriefcaseBusiness size={14} />}
+          <span>{recruiterMode ? 'FULL PORTFOLIO' : 'RECRUITER MODE'}</span>
+        </button>
+        <ThemePull />
+        {!recruiterMode && (
+          <a className="mobile-mail" href={`mailto:${profile.email}`} aria-label="Email Rohan">
+            <Mail size={17} />
+          </a>
+        )}
       </header>
 
+      {recruiterMode ? (
+        <RecruiterView profile={profile} projects={projects} skills={skills} />
+      ) : (
+        <>
       <section className="hero shell" id="top">
         <div className="hero-topline">
           <span>DEVELOPER · CREATOR · LIFELONG LEARNER</span>
@@ -311,6 +335,8 @@ export default function HomePage() {
         <span>DESIGNED &amp; BUILT WITH CARE BY ROHAN</span>
         <a href="#top">BACK TO TOP ^</a>
       </footer>
+        </>
+      )}
     </main>
   );
 }

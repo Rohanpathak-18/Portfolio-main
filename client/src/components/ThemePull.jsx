@@ -36,7 +36,6 @@ export default function ThemePull() {
         <Sun className="theme-switch-sun" size={13} strokeWidth={1.8} />
         <Moon className="theme-switch-moon" size={12} strokeWidth={1.8} />
       </span>
-      <span className="theme-switch-label">{isLight ? 'DAY' : 'NIGHT'}</span>
     </button>
   );
 }
